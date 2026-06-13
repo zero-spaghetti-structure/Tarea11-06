@@ -5,5 +5,16 @@ def consulta_nota():
 
     if nombre.lower() == "Salir":
         return False
+    
+    if nombre in notas:
+        notas = notas[nombre]
+        print(f"La nota de {nombre} es {notas}")
 
-        
+        if notas >= 4.0:
+            print("Aprobado")
+        elif notas < 4.0:
+            print("Reprobado")
+        else:
+            print("ERROR! Alumno no encontrado")          
+    
+    
