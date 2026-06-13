@@ -17,4 +17,12 @@ def consulta_nota():
         else:
             print("ERROR! Alumno no encontrado")          
     
+    return True
+
+def mostrar_consultador(crear_consultador):
+    print("- - - Sistema de Consulta de Notas - - -")
+
+
+crear_consultador = consulta_nota
+mostrar_consultador(crear_consultador) 
     
