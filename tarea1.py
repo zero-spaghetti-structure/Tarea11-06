@@ -1,0 +1,3 @@
+def agenda():
+
+    agenda = {}
