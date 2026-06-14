@@ -1,6 +1,6 @@
 estudiantes = {}
-
-while True:
+def mostrar_menu():
+ while True:
     print("1. Agregar estudiante")
     print("2. Agregar nota")
     print("3. Mostrar estudiantes")
@@ -8,18 +8,34 @@ while True:
     print("5. Mostrar todos los promedios")
     print("6. Salir")
 
-    opc = input("Que opcion desea usar? (1-6): ")
+
+def validar_notas(notas):
+    try:
+        nota = float(nota)
+        if 1.0  <= nota <= 7.0:
+            return nota, True
+        else:
+            print("ERROR! La nota debe estar entre 1.0 y 7.0")
+            return False
+    except ValueError:
+        print("ERROR! La nota debe estar entre 1.0 y 7.0")
+        return False
     
-    if opc == "1":
-        pass
-    elif opc == "2":
-        pass
-    elif opc == "3":
-        pass
-    elif opc == "4":
-        pass
-    elif opc == "5":
-        pass
-    else:
-        print("SALIENDO DEL PROGRAMA. . .")
+
+def agregar_estudiantes():
+    nombre = input("Ingrese el nombre del estudiante: ").strip().title()
+    if nombre == "":
+        print("El nombre no puede estar vacio")
+        return
     
+    if nombre in estudiantes:
+        print(f"El estudiante '{nombre}' ya esta agregado")
+        return
+    
+    estudiantes[nombre] = []
+    print(f"El estudiante '{nombre}' agregado exitosamente")
+
+def agregar_notas():
+    if not estudiantes:
+        print("No hay alumnos registrados, agregue un alumnon primero")
+        return
