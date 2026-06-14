@@ -55,3 +55,16 @@ def agregar_notas():
     estudiantes[nombre].append(nota)
     print(f"Nota {nota} agregada a {nombre}")
     print(f"Notas actuales: {estudiantes[nombre]}")
+
+
+def mostrar_estudiantes():
+    if not estudiantes:
+        print("No hay estudiantes registrados")
+        return
+    
+    print(f"LISTA DE ESTUDIANTES ({len(estudiantes)}):")
+    for k, nombre in enumerate(estudiantes.keys(), 1):
+        cant_notas = len(estudiantes[nombre])
+        print(f"{k}. {nombre} ({cant_notas} nota{'s' if cant_notas != 1 else ''})") 
+        
+          
