@@ -33,3 +33,15 @@ def realizar_venta(inventario):
 
 
 inventario = { "Laptop": 10, "Mouse": 25, "Teclado": 15}
+
+
+print("=== SISTEMA DE VENTAS ===")
+
+while True:
+    mostrar_inventario(inventario)
+    realizar_venta(inventario)
+
+    avanzar = input("Desea realizar otra venta? (s/n): ").lower().strip()
+    if avanzar != "s":
+        break
+    
