@@ -40,21 +40,21 @@ def agregar_notas():
         print("No hay alumnos registrados, agregue un alumno primero")
         return
 
-    nombre = input("Ingrese el nombre del alumno: ").strip().title()
+    nombre_notas = input("Ingrese el nombre del alumno: ").strip().title()
 
-    if nombre not in estudiantes:
-        print(f"El estudiante '{nombre}' no existe")
+    if nombre_notas not in estudiantes:
+        print(f"El estudiante '{nombre_notas}' no existe")
         return
     
-    nota = input(f"Ingrese la nota para {nombre} (1.0 - 7.0)")
+    nota = input(f"Ingrese la nota para {nombre_notas} (1.0 - 7.0)")
     nota, valida = validar_notas(nota)
 
     if not valida:
         return
     
-    estudiantes[nombre].append(nota)
-    print(f"Nota {nota} agregada a {nombre}")
-    print(f"Notas actuales: {estudiantes[nombre]}")
+    estudiantes[nombre_notas].append(nota)
+    print(f"Nota {nota} agregada a {nombre_notas}")
+    print(f"Notas actuales: {estudiantes[nombre_notas]}")
 
 
 def mostrar_estudiantes():
@@ -66,5 +66,31 @@ def mostrar_estudiantes():
     for k, nombre in enumerate(estudiantes.keys(), 1):
         cant_notas = len(estudiantes[nombre])
         print(f"{k}. {nombre} ({cant_notas} nota{'s' if cant_notas != 1 else ''})") 
-        
-          
+
+def calcular_promedio(notas):
+    if not notas:
+        return False
+    return sum(notas) / len(notas)
+
+def mostrar_promedio():
+    if not estudiantes:
+        print("No hay alumnos registrados")
+        return
+
+    nombre_promedio = input("Ingrese el nombre del alumno: ").strip().title()
+
+    if nombre_promedio not in estudiantes:
+        print(f"El estudiante {nombre_promedio} no existe")
+        return
+    
+    notas = estudiantes[nombre_promedio]
+
+    if not notas:
+        print(f"{nombre_promedio} no tiene notas registradas aun")
+        return
+    
+    promedio = calcular_promedio(notas)
+    print(f"{nombre_promedio} -> promedio: {promedio:.2f}")
+    print(f"Notas: {notas}")
+    print(f"Cantidad de notas: {len(notas)}")
+    
