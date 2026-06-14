@@ -9,18 +9,18 @@ def mostrar_menu():
     print("6. Salir")
 
 
-def validar_notas(notas):
+def validar_notas(nota):
     try:
         nota = float(nota)
-        if 1.0  <= nota <= 7.0:
+        if 1.0 <= nota <= 7.0:
             return nota, True
         else:
             print("ERROR! La nota debe estar entre 1.0 y 7.0")
-            return False
+            return None, False
     except ValueError:
         print("ERROR! La nota debe estar entre 1.0 y 7.0")
-        return False
-    
+        return None, False
+
 
 def agregar_estudiantes():
     nombre = input("Ingrese el nombre del estudiante: ").strip().title()
@@ -37,5 +37,21 @@ def agregar_estudiantes():
 
 def agregar_notas():
     if not estudiantes:
-        print("No hay alumnos registrados, agregue un alumnon primero")
+        print("No hay alumnos registrados, agregue un alumno primero")
         return
+
+    nombre = input("Ingrese el nombre del alumno: ").strip().title()
+
+    if nombre not in estudiantes:
+        print(f"El estudiante '{nombre}' no existe")
+        return
+    
+    nota = input(f"Ingrese la nota para {nombre} (1.0 - 7.0)")
+    nota, valida = validar_notas(nota)
+
+    if not valida:
+        return
+    
+    estudiantes[nombre].append(nota)
+    print(f"Nota {nota} agregada a {nombre}")
+    print(f"Notas actuales: {estudiantes[nombre]}")
