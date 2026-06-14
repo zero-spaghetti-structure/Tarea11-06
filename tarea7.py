@@ -40,21 +40,21 @@ def agregar_notas():
         print("No hay alumnos registrados, agregue un alumno primero")
         return
 
-    nombre_notas = input("Ingrese el nombre del alumno: ").strip().title()
+    nombre = input("Ingrese el nombre del alumno: ").strip().title()
 
-    if nombre_notas not in estudiantes:
-        print(f"El estudiante '{nombre_notas}' no existe")
+    if nombre not in estudiantes:
+        print(f"El estudiante '{nombre}' no existe")
         return
     
-    nota = input(f"Ingrese la nota para {nombre_notas} (1.0 - 7.0)")
+    nota = input(f"Ingrese la nota para {nombre} (1.0 - 7.0)")
     nota, valida = validar_notas(nota)
 
     if not valida:
         return
     
-    estudiantes[nombre_notas].append(nota)
-    print(f"Nota {nota} agregada a {nombre_notas}")
-    print(f"Notas actuales: {estudiantes[nombre_notas]}")
+    estudiantes[nombre].append(nota)
+    print(f"Nota {nota} agregada a {nombre}")
+    print(f"Notas actuales: {estudiantes[nombre]}")
 
 
 def mostrar_estudiantes():
@@ -77,20 +77,101 @@ def mostrar_promedio():
         print("No hay alumnos registrados")
         return
 
-    nombre_promedio = input("Ingrese el nombre del alumno: ").strip().title()
+    nombre = input("Ingrese el nombre del alumno: ").strip().title()
 
-    if nombre_promedio not in estudiantes:
-        print(f"El estudiante {nombre_promedio} no existe")
+    if nombre not in estudiantes:
+        print(f"El estudiante {nombre} no existe")
         return
     
-    notas = estudiantes[nombre_promedio]
+    notas = estudiantes[nombre]
 
     if not notas:
-        print(f"{nombre_promedio} no tiene notas registradas aun")
+        print(f"{nombre} no tiene notas registradas aun")
         return
     
     promedio = calcular_promedio(notas)
-    print(f"{nombre_promedio} -> promedio: {promedio:.2f}")
+    print(f"{nombre} -> promedio: {promedio:.2f}")
     print(f"Notas: {notas}")
     print(f"Cantidad de notas: {len(notas)}")
+
+
+
+def mostrar_promedio():
+    if not estudiantes:
+        print("No hay alumnos")
+        return
+
+    nombre = input("Ingrese el nombre del alumno: ").strip().title()
+    if nombre not in estudiantes:
+        print(f"El estudiante {nombre} no existe")
+        return
+
+    notas = estudiantes(nombre)
+
+    if not notas:
+        print(f"{nombre} no tiene notas registras aun")
+        return
+
+    promedio = calcular_promedio(notas)
+    print(f"{nombre} -> Promedio: {promedio:.2f}")
+    print(f"Notas: {notas}")
+    print(f"Cantidad de notas: {len(notas)}")
+
+
+def mostrar_todos_promedios():
+    if not estudiantes:
+        print("No hay alumnos registrados aun")
+        return
     
+
+    print("Todos los promedios: ")
+    promedio = []
+
+    for nombre, notas in estudiantes.keys():
+        if notas:
+            promedio = calcular_promedio(notas)
+            promedio.append((nombre, promedio))
+            print(f"{nombre:<15} -> {promedio:.2f}")
+        else:
+            promedio.append((nombre, 0))
+            print(f"{nombre:<15} -> Sin notas")
+
+
+def mostrar_mejor_y_peor():
+    if not estudiantes:
+        print("No hay estudiante resgistrados")
+        return
+    
+mejor_estudiante = ""
+peor_estudiante = ""
+mejor_promedio = -1
+peor_promedio = 8
+
+print("Analisis de promedios")
+for nombre, notas in estudiantes.key():
+        if not notas:
+            print(f"{nombre}: Sin notas registradas")
+            continue
+
+suma = 0 
+for nota in notas:
+        suma += nota
+promedio = suma / len(notas)
+
+print(f"{nombre} - {promedio:.2f}")
+print(f"Notas: {notas}")
+
+if promedio > mejor_promedio:
+        mejor_promedio = promedio
+        mejor_estudiante = nombre
+
+print("RESULTADOS FINALES")
+
+
+if mejor_estudiante:
+    print(f"Mejor estudiante: {mejor_estudiante} con promedio {mejor_promedio:.2f}")
+else:
+    print("No hay estudiantes con notas")
+    
+if peor_estudiante:
+        print(f"Peor estudiante: {peor_estudiante} con promedio {peor_promedio:.2f}")
