@@ -44,4 +44,7 @@ while True:
     avanzar = input("Desea realizar otra venta? (s/n): ").lower().strip()
     if avanzar != "s":
         break
-    
+
+print(" === Inventario final ===")
+mostrar_inventario(inventario)
+print("Gracias por usar el sistema")    
